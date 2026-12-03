@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "https://raw.githubusercontent.com/Johanbadillo/Front_IGMAS/main/assets/igmas-mark.svg"
+  logoUrl: "https://raw.githubusercontent.com/Johanbadillo/Front_IGMAS/main/assets/logo-horizontal.svg"
 };

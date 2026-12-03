@@ -13,16 +13,15 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#dashboard" data-route="dashboard" aria-label="IGMAS, ir al dashboard">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>IGMAS</strong><small>obra bajo control</small></span>
+      <a class="brand" href="#dashboard" data-route="dashboard" aria-label="IGMAS Ingeniería, ir al dashboard">
+        <img class="brand-logo" src="assets/logo-horizontal.svg" alt="IGMAS Ingeniería">
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
-        <button class="nav-btn is-active" data-route="dashboard"><span class="nav-index">01</span>Dashboard</button>
-        <button class="nav-btn" data-route="cotizaciones"><span class="nav-index">02</span>Cotizaciones</button>
-        <button class="nav-btn" data-route="gastos"><span class="nav-index">03</span>Gastos reales</button>
-        <button class="nav-btn" data-route="ejecucion"><span class="nav-index">04</span>Ejecución</button>
-        <button class="nav-btn" data-route="parametros"><span class="nav-index">05</span>Parámetros</button>
+        <button class="nav-btn is-active" data-route="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</button>
+        <button class="nav-btn" data-route="cotizaciones"><span class="nav-icon" aria-hidden="true">▤</span>Cotizaciones</button>
+        <button class="nav-btn" data-route="gastos"><span class="nav-icon" aria-hidden="true">◌</span>Gastos reales</button>
+        <button class="nav-btn" data-route="ejecucion"><span class="nav-icon" aria-hidden="true">↗</span>Ejecución</button>
+        <button class="nav-btn" data-route="parametros"><span class="nav-icon" aria-hidden="true">⚙</span>Parámetros</button>
       </nav>
       <div class="topbar-tools">
         <div class="api-indicator" title="Estado de la API">
@@ -41,7 +40,7 @@
             <h1>La obra completa,<br><em>en una sola vista.</em></h1>
             <p class="intro-copy">Cotiza con precisión, registra el gasto real y toma decisiones con el avance de cada proyecto.</p>
           </div>
-          <div class="date-stamp"><span id="today-label">—</span><strong>control operativo</strong></div>
+          <div class="dashboard-side"><img class="dashboard-brand-logo" src="assets/logo-horizontal.svg" alt="IGMAS Ingeniería"><div class="date-stamp"><span id="today-label">—</span><strong>control operativo</strong></div></div>
         </div>
 
         <div class="metric-grid" id="dashboard-metrics">
@@ -53,7 +52,7 @@
 
         <div class="dashboard-grid">
           <article class="panel panel-workflow">
-            <div class="panel-heading"><div><p class="eyebrow">lectura rápida</p><h2>Estado del portafolio</h2></div><span class="panel-code">IG / 01</span></div>
+            <div class="panel-heading"><div><p class="eyebrow">lectura rápida</p><h2>Estado del portafolio</h2></div><span class="panel-code">IGMAS / lectura</span></div>
             <div class="workflow-list" id="workflow-list"><div class="loading-line"></div><div class="loading-line short"></div><div class="loading-line"></div></div>
           </article>
           <article class="panel panel-activity">
@@ -69,26 +68,26 @@
       </section>
 
       <section class="page" id="page-cotizaciones" data-page="cotizaciones">
-        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>módulo 02 / presupuesto</p><h1>Cotizaciones <em>que sostienen la decisión.</em></h1><p class="intro-copy">Crea la base económica de cada obra y conserva el detalle de cada precio utilizado.</p></div><button class="primary-btn" data-open-modal="quote"><span>＋</span> Nueva cotización</button></div>
+        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>cotización / presupuesto</p><h1>Cotizaciones <em>que sostienen la decisión.</em></h1><p class="intro-copy">Crea la base económica de cada obra y conserva el detalle de cada precio utilizado.</p></div><button class="primary-btn" data-open-modal="quote"><span>＋</span> Nueva cotización</button></div>
         <div class="toolbar"><div class="search-field"><span>⌕</span><input id="quote-search" type="search" placeholder="Buscar por código u obra…"></div><div class="toolbar-meta"><span id="quote-count">0 registros</span><select id="quote-filter"><option value="TODAS">Todos los estados</option><option value="BORRADOR">Borrador</option><option value="APROBADA">Aprobada</option><option value="CANCELADA">Cancelada</option></select></div></div>
         <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Código</th><th>Obra</th><th>Fecha</th><th>Estado</th><th>Presupuesto</th><th class="align-right">Acciones</th></tr></thead><tbody id="quotes-table"></tbody></table></div></div>
       </section>
 
       <section class="page" id="page-gastos" data-page="gastos">
-        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>módulo 03 / costo real</p><h1>Gastos <em>sin zonas grises.</em></h1><p class="intro-copy">Registra el valor real por rubro para comparar la intención con lo que ocurrió en campo.</p></div><button class="primary-btn" data-open-modal="expense"><span>＋</span> Registrar gasto</button></div>
+        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>gastos / costo real</p><h1>Gastos <em>sin zonas grises.</em></h1><p class="intro-copy">Registra el valor real por rubro para comparar la intención con lo que ocurrió en campo.</p></div><button class="primary-btn" data-open-modal="expense"><span>＋</span> Registrar gasto</button></div>
         <div class="toolbar"><div class="search-field"><span>⌕</span><input id="expense-search" type="search" placeholder="Buscar por cotización o rubro…"></div><div class="toolbar-meta"><span id="expense-count">0 registros</span></div></div>
         <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Cotización</th><th>Rubro</th><th>Valor real</th><th>Observación</th><th class="align-right">Acciones</th></tr></thead><tbody id="expenses-table"></tbody></table></div></div>
       </section>
 
       <section class="page" id="page-ejecucion" data-page="ejecucion">
-        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>módulo 04 / avance</p><h1>Ejecución <em>con los pies en la obra.</em></h1><p class="intro-copy">Contrasta días y metros planeados con el resultado real de cada cotización.</p></div><button class="primary-btn" data-open-modal="execution"><span>＋</span> Registrar ejecución</button></div>
+        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>ejecución / avance</p><h1>Ejecución <em>con los pies en la obra.</em></h1><p class="intro-copy">Contrasta días y metros planeados con el resultado real de cada cotización.</p></div><button class="primary-btn" data-open-modal="execution"><span>＋</span> Registrar ejecución</button></div>
         <div class="execution-summary" id="execution-summary"></div>
         <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Cotización</th><th>Obra</th><th>Plan</th><th>Real</th><th>Desviación</th><th>Fecha</th><th class="align-right">Acciones</th></tr></thead><tbody id="execution-table"></tbody></table></div></div>
       </section>
 
       <section class="page" id="page-parametros" data-page="parametros">
-        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>módulo 05 / configuración</p><h1>Parámetros <em>que se pueden ajustar.</em></h1><p class="intro-copy">Mantén editables los porcentajes y reglas que alimentan la lógica de cotización.</p></div><button class="primary-btn" data-open-modal="parameter"><span>＋</span> Nuevo parámetro</button></div>
-        <div class="settings-layout"><article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">valores operativos</p><h2>Parámetros del sistema</h2></div><span class="panel-code">IG / 05</span></div><div class="table-scroll"><table><thead><tr><th>Código</th><th>Nombre</th><th>Valor</th><th>Descripción</th><th class="align-right">Acciones</th></tr></thead><tbody id="parameters-table"></tbody></table></div></article><aside class="panel reference-panel"><p class="eyebrow">catálogos conectados</p><h2>El sistema trabaja por capas.</h2><p>Los parámetros viven junto a los catálogos que alimentan cada cotización.</p><div class="reference-list"><div><span>01</span><strong>Tipos de proyecto</strong><small>Utilidad por escenario</small></div><div><span>02</span><strong>Rubros</strong><small>Clasificación del gasto</small></div><div><span>03</span><strong>Catálogo de precios</strong><small>Fuente de costos unitarios</small></div><div><span>04</span><strong>Combustible</strong><small>Consumo por diámetro</small></div></div><div class="api-config"><label for="api-url">API base</label><div class="api-input"><input id="api-url" type="url" value="http://localhost:8080"><button id="save-api" class="icon-btn">✓</button></div><small>Se guarda solo en este navegador.</small></div></aside></div>
+        <div class="section-intro compact-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span>configuración / reglas</p><h1>Parámetros <em>que se pueden ajustar.</em></h1><p class="intro-copy">Mantén editables los porcentajes y reglas que alimentan la lógica de cotización.</p></div><button class="primary-btn" data-open-modal="parameter"><span>＋</span> Nuevo parámetro</button></div>
+        <div class="settings-layout"><article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">valores operativos</p><h2>Parámetros del sistema</h2></div><span class="panel-code">IGMAS / reglas</span></div><div class="table-scroll"><table><thead><tr><th>Código</th><th>Nombre</th><th>Valor</th><th>Descripción</th><th class="align-right">Acciones</th></tr></thead><tbody id="parameters-table"></tbody></table></div></article><aside class="panel reference-panel"><p class="eyebrow">catálogos conectados</p><h2>El sistema trabaja por capas.</h2><p>Los parámetros viven junto a los catálogos que alimentan cada cotización.</p><div class="reference-list"><div><span class="reference-dot"></span><strong>Tipos de proyecto</strong><small>Utilidad por escenario</small></div><div><span class="reference-dot"></span><strong>Rubros</strong><small>Clasificación del gasto</small></div><div><span class="reference-dot"></span><strong>Catálogo de precios</strong><small>Fuente de costos unitarios</small></div><div><span class="reference-dot"></span><strong>Combustible</strong><small>Consumo por diámetro</small></div></div><div class="api-config"><label for="api-url">API base</label><div class="api-input"><input id="api-url" type="url" value="http://localhost:8080"><button id="save-api" class="icon-btn">✓</button></div><small>Se guarda solo en este navegador.</small></div></aside></div>
       </section>
     </main>
     <footer class="app-footer"><span>IGMAS / cotización y control de obra</span><span>API <code id="footer-api">http://localhost:8080</code></span><span>v0.1 demo</span></footer>

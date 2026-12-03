@@ -2,6 +2,8 @@
 
 Frontend estático adaptado desde [Front_LogiTrack](https://github.com/Johanbadillo/Front_LogiTrack) para el cotizador y sistema de control de obra de IGMAS.
 
+La identidad usa el logo corporativo real de IGMAS Ingeniería (`assets/logo-horizontal.svg`), con una paleta basada en verde lima, cian y café, navegación sin numeración y un sistema de superficies redondeadas para una sensación más suave y cercana.
+
 La interfaz conserva el lenguaje visual oscuro vino/dorado, la navegación modular, las tablas, los badges, la búsqueda y los modales del proyecto de referencia. El flujo de login fue retirado porque esta demo no tiene autenticación ni roles.
 
 ## Módulos incluidos
