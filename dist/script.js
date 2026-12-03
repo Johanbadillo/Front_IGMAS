@@ -74,13 +74,31 @@ function parameterValue(code) { return Number(state.data.parametros.find(item =>
 
 function showRoute(route) {
   state.route = route;
+  closeMobileNav();
   $$('.page').forEach(page => page.classList.toggle('is-visible', page.dataset.page === route));
   $$('.nav-btn').forEach(button => button.classList.toggle('is-active', button.dataset.route === route));
   history.replaceState(null, '', route === 'dashboard' ? '/' : `/${route === 'gastos' ? 'gastos-reales' : route}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderAll();
 }
-function bindNavigation() { $$('[data-route]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); showRoute(button.dataset.route); })); }
+function closeMobileNav() {
+  const topbar = $('.topbar'); const toggle = $('#menu-toggle');
+  topbar?.classList.remove('menu-open');
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.setAttribute('aria-label', 'Abrir menú de navegación');
+}
+function bindNavigation() {
+  $$('[data-route]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); showRoute(button.dataset.route); }));
+  const toggle = $('#menu-toggle');
+  toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    const open = $('.topbar').classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+  });
+  document.addEventListener('click', event => { if (!event.target.closest('.topbar')) closeMobileNav(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMobileNav(); });
+}
 
 function renderAll() { renderDashboard(); renderQuotes(); renderExpenses(); renderExecutions(); renderParameters(); }
 function renderDashboard() {
