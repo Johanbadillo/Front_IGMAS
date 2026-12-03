@@ -119,7 +119,7 @@ function renderParameters() {
 function emptyRow(title, message) { return `<div class="empty-state compact"><strong>${title}</strong><span>${message}</span></div>`; }
 function emptyTable(title, message) { return `<div class="empty-state"><strong>${title}</strong><span>${message}</span></div>`; }
 
-function field(name, label, control, full = false, hint = '') { return `<div class="form-field ${full ? 'full' : ''}"><label for="form-${name}">${label}</label>${control.replace('id="', `id="form-${name}" `)}${hint ? `<span class="form-hint">${hint}</span>` : ''}</div>`; }
+function field(name, label, control, full = false, hint = '') { return `<div class="form-field ${full ? 'full' : ''}"><label for="form-${name}">${label}</label>${control}${hint ? `<span class="form-hint">${hint}</span>` : ''}</div>`; }
 function selectOptions(items, labelKey = 'nombre', selected = '') { return items.map(item => `<option value="${item.id}" ${String(item.id) === String(selected) ? 'selected' : ''}>${escapeHtml(item[labelKey] || item.nombre || item.codigo || item.id)}</option>`).join(''); }
 function openModal(type, id = null, extra = {}) {
   const item = id ? getById(type === 'quote' ? 'cotizaciones' : type === 'expense' ? 'gastos' : type === 'execution' ? 'ejecuciones' : 'parametros', id) : null;
@@ -136,6 +136,7 @@ function closeModal() { $('#modal-backdrop').hidden = true; document.body.style.
 
 async function submitModal(event) {
   event.preventDefault(); const form = event.currentTarget; const type = form.dataset.type; const id = form.dataset.id; const method = id ? 'PUT' : 'POST'; const pathBase = type === 'quote' ? endpoints.cotizaciones : type === 'expense' ? endpoints.gastos : type === 'execution' ? endpoints.ejecuciones : endpoints.parametros;
+  if (type === 'detail') return;
   let body;
   if (type === 'quote') body = { idObra: Number($('#form-obra').value), codigo: $('#form-codigo').value.trim(), fecha: $('#form-fecha').value, estado: $('#form-estado').value, observacion: $('#form-observacion').value.trim() || null };
   if (type === 'expense') body = { idCotizacion: Number($('#form-cotizacion').value), idRubro: Number($('#form-rubro').value), valorReal: Number($('#form-valor').value), observacion: $('#form-observacion').value.trim() || null };
