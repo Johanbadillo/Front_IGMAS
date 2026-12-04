@@ -156,14 +156,40 @@ function quotePlannedMeters(id) { const quote = getById('cotizaciones', id); ret
 function catalogUnitPrice(id) { const item = catalogRecord(id); return Number(item?.precioUnitario ?? item?.precio ?? item?.valor ?? item?.precioVenta ?? 0); }
 
 function showRoute(route) {
+<<<<<<< HEAD
+=======
+  state.route = route;
+  closeMobileNav();
+>>>>>>> ed064b66cc5b071a26dcb80754891eb50d12a292
   $$('.page').forEach(page => page.classList.toggle('is-visible', page.dataset.page === route));
   $$('.nav-btn').forEach(button => button.classList.toggle('is-active', button.dataset.route === route));
   history.replaceState(null, '', route === 'dashboard' ? '/' : `/${route === 'gastos' ? 'gastos-reales' : route}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderAll();
 }
+<<<<<<< HEAD
 function bindNavigation() { $$('[data-route]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); showRoute(button.dataset.route); })); }
 function routeFromLocation() { const path = window.location.pathname.replace(/^\/+|\/+$/g, ''); return path === 'gastos-reales' ? 'gastos' : ['obras', 'cotizaciones', 'gastos', 'ejecucion', 'parametros'].includes(path) ? path : 'dashboard'; }
+=======
+function closeMobileNav() {
+  const topbar = $('.topbar'); const toggle = $('#menu-toggle');
+  topbar?.classList.remove('menu-open');
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.setAttribute('aria-label', 'Abrir menú de navegación');
+}
+function bindNavigation() {
+  $$('[data-route]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); showRoute(button.dataset.route); }));
+  const toggle = $('#menu-toggle');
+  toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    const open = $('.topbar').classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+  });
+  document.addEventListener('click', event => { if (!event.target.closest('.topbar')) closeMobileNav(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMobileNav(); });
+}
+>>>>>>> ed064b66cc5b071a26dcb80754891eb50d12a292
 
 function renderAll() { renderDashboard(); renderObras(); renderQuotes(); renderExpenses(); renderControl(); renderExecutions(); renderParameters(); }
 function obraRow(obra) { const related = state.data.cotizaciones.filter(item => String(item.idObra) === String(obra.id)); const execution = related.map(item => executionForQuote(item.id)).find(Boolean); const progress = execution && Number(obra.metrosPlaneados) ? Math.min(100, Math.round(Number(execution.metrosReales || 0) / Number(obra.metrosPlaneados) * 100)) : 0; return `<tr><td><strong>${escapeHtml(obra.nombre)}</strong></td><td>${badge(obra.estado)}</td><td>${formatNumber(obra.metrosPlaneados)} m · ${formatNumber(obra.diasPlaneados)} d</td><td>${related.length}</td><td><div class="mini-progress"><span style="width:${progress}%"></span></div><small class="progress-label">${progress}%</small></td><td><button class="table-action" data-obra-detail="${obra.id}">Entrar a la obra</button></td></tr>`; }
