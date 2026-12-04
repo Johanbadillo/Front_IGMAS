@@ -1,9 +1,0 @@
-{
-  "routes": [
-    { "path": "/", "title": "Dashboard IGMAS" },
-    { "path": "/cotizaciones", "title": "Cotizaciones IGMAS" },
-    { "path": "/gastos-reales", "title": "Gastos reales IGMAS" },
-    { "path": "/ejecucion", "title": "Ejecución de obra IGMAS" },
-    { "path": "/parametros", "title": "Parámetros IGMAS" }
-  ]
-}
