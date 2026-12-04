@@ -1,65 +1,202 @@
-# Front IGMAS
+# Frontend IGMAS · Cotizador y control de obra
 
-Frontend estático para cotización y control de obra de IGMAS Ingeniería. La interfaz usa el logo corporativo de `assets/logo-horizontal.svg`, imágenes locales y un flujo jerárquico centrado en las obras.
+Frontend web estático de **IGMAS Ingeniería** para cotizar obras, consultar presupuestos y controlar el gasto real frente a lo planeado.
 
-## Flujo principal
+Este repositorio corresponde únicamente a la interfaz de usuario. El sistema completo se complementa con los siguientes repositorios:
 
-1. Entrar al **Dashboard** desde `index.html`.
-2. Crear una obra desde **Nueva obra** o abrir una obra existente.
-3. Consultar las cotizaciones asociadas a la obra.
-4. Crear una cotización desde la ficha de la obra.
-5. Entrar a los detalles de cada cotización.
+- **Backend:** [Backend_IGMAS](https://github.com/Johanbadillo/Backend_IGMAS.git)
+
+- **Base de datos:** [BaseDeDatos_IGMAS](https://github.com/Johanbadillo/BaseDeDatos_IGMAS.git)
+
+## Descripción
+
+La aplicación permite administrar el ciclo principal de una obra:
+
+1. Consultar el Dashboard inicial.
+
+1. Crear o consultar una obra.
+
+1. Crear una cotización asociada a la obra.
+
+1. Agregar los detalles del presupuesto.
+
+1. Calcular costos directos, AIU, IVA y total.
+
+1. Registrar gastos reales.
+
+1. Comparar el presupuesto contra la ejecución.
+
+1. Consultar el rendimiento y el estado financiero de la obra.
+
+1. Descargar informes en PDF.
+
+El Dashboard se carga directamente desde `index.html` y concentra las métricas principales, las cotizaciones recientes, el estado del portafolio y las obras activas.
 
 ## Módulos incluidos
 
-- Obras con búsqueda, estado, avance y cotizaciones asociadas.
-- Cotizaciones asociadas a obras, con presupuesto y consulta de detalles.
-- Subtotales por rubro y cálculo completo de CD, AIU, IVA y total final.
-- Detalles de cotización con cálculo de desgaste y combustible.
-- Gastos reales por cotización y rubro.
-- Control presupuesto vs. gasto real por rubro, con diferencia, porcentaje y semáforo.
-- Cálculo de sobrecosto, utilidad real y rendimiento de la obra.
-- Ejecución de obra con metros y días planeados frente a valores reales.
-- Parámetros, rubros y catálogos de precios.
-- Descarga directa de PDFs reales de obra, cotización y cierre, con logo y tablas vectoriales.
+- **Dashboard:** métricas generales, estado del portafolio, cotizaciones recientes y obras activas.
 
-## Conexión con el backend
+- **Obras:** creación, búsqueda, estado, avance y cotizaciones relacionadas.
 
-La aplicación mantiene internamente la conexión con el backend local mediante `fetch`. El backend esperado utiliza estos recursos:
+- **Cotizaciones:** creación, edición, estados, presupuesto y consulta de detalles.
 
-- `/api/obra`
-- `/api/cotizacion`
-- `/api/detalle-cotizacion`
-- `/api/gasto-real`
-- `/api/ejecucion-obra`
-- `/api/parametro`
-- `/api/rubro`
-- `/api/tipo-proyecto`
-- `/api/consumo-combustible`
-- `/api/catalogo-precio`
+- **Detalles de cotización:** cantidades, catálogo, rubros, precios y tipos de cálculo.
 
-La información técnica de conexión y los errores de red se registran únicamente en la consola del navegador; no forman parte de la interfaz de usuario. Después de cargar las cotizaciones, la interfaz consulta `/api/cotizacion/{id}/resumen` y usa el cálculo oficial del backend; si una cotización todavía no tiene detalles, conserva un respaldo visual local.
+- **Gastos reales:** registro del gasto ejecutado por cotización y rubro.
 
-### Cálculo de desgaste y combustible
+- **Control presupuesto vs. real:** diferencias en pesos, porcentajes y semáforo financiero.
 
-Para un artículo con `vida_util_metros`, `cantidad` representa los metros consumidos, no un porcentaje. El subtotal de desgaste es:
+- **Ejecución:** metros y días planeados frente a metros y días reales.
 
-`cantidad / vida_util_metros × precio_unitario`
+- **Parámetros:** administración de los porcentajes utilizados en los cálculos.
 
-Para combustible se utiliza:
+- **Informes PDF:** reporte de cotización, informe de obra y reporte de cierre.
 
-`cantidad × galones_por_metro × precio_unitario`
+## Cálculos soportados
 
-La vida útil se obtiene del catálogo de precios y el precio final lo completa el backend según su estructura de datos.
+### Costos directos y AIU
 
-### AIU y total de cotización
+El total de la cotización se calcula con la fórmula:
 
-El total de cada cotización se calcula desde una función central con los valores editables del módulo de parámetros y el tipo de proyecto de la obra:
+```
+Total = CD + Administración + Imprevistos + Utilidad + IVA sobre la utilidad
+```
 
-`CD + Administración + Imprevistos + Utilidad + IVA sobre la utilidad`
+Los porcentajes se consultan desde la configuración del sistema y la utilidad depende del tipo de proyecto.
 
-La utilidad puede venir de un porcentaje configurado en el tipo de proyecto o de parámetros con códigos como `UTILIDAD_CON_MATERIALES`, `UTILIDAD_MANO_OBRA` y `UTILIDAD_CONSULTORIA`. Los porcentajes pueden registrarse como decimal (`0.10`) o como porcentaje (`10`).
+### Desgaste de herramienta
+
+Para herramientas con vida útil en metros:
+
+```
+Subtotal = cantidad de metros / vida útil en metros × precio unitario
+```
+
+Por ejemplo, una broca no se cobra completa; se cobra únicamente la proporción consumida durante la obra.
+
+### Combustible
+
+El consumo se calcula según los metros perforados, el consumo por metro y el diámetro seleccionado:
+
+```
+Subtotal = metros de obra × galones por metro × precio del galón
+```
+
+El diámetro puede cambiarse desde la información de la obra y el total se recalcula con el consumo correspondiente.
 
 ### Control presupuesto vs. real
 
-En **Gastos reales** puedes seleccionar una cotización y comparar sus siete rubros contra los gastos registrados. El semáforo es verde cuando la desviación es menor o igual a 0 %, amarillo cuando está entre 0 % y 10 %, y rojo cuando supera el 10 %. El panel también calcula el sobrecosto total, la utilidad real —el sobrecosto consume primero los imprevistos— y el rendimiento real en metros por día frente al planeado.
+El semáforo utiliza estas reglas:
+
+- **Verde:** desviación menor o igual a 0 %.
+
+- **Amarillo:** desviación mayor a 0 % y menor o igual a 10 %.
+
+- **Rojo:** desviación superior al 10 %.
+
+El sistema también calcula el sobrecosto, la utilidad real y el rendimiento en metros por día. El sobrecosto consume primero el valor disponible de imprevistos y solo el excedente reduce la utilidad.
+
+## Conexión con el backend
+
+Por defecto, el frontend se conecta con el backend en:
+
+```
+http://localhost:8080
+```
+
+La aplicación utiliza `fetch` para consultar y modificar los recursos REST del backend:
+
+```
+/api/obra
+/api/cotizacion
+/api/cotizacion/{id}/resumen
+/api/detalle-cotizacion
+/api/gasto-real
+/api/ejecucion-obra
+/api/parametro
+/api/rubro
+/api/tipo-proyecto
+/api/consumo-combustible
+/api/catalogo-precio
+```
+
+La URL base del backend puede cambiarse desde el navegador utilizando la configuración almacenada en `localStorage` con la clave `igmas-api-base`.
+
+## Requisitos
+
+- Navegador moderno: Chrome, Edge o Firefox.
+
+- Backend IGMAS ejecutándose en el puerto `8080`.
+
+- Base de datos MySQL configurada según el repositorio [BaseDeDatos_IGMAS](https://github.com/Johanbadillo/BaseDeDatos_IGMAS.git).
+
+- Un servidor estático local para servir el frontend.
+
+
+## Orden de instalación del sistema completo
+
+1. Crear la base de datos ejecutando el SQL del repositorio [BaseDeDatos_IGMAS](https://github.com/Johanbadillo/BaseDeDatos_IGMAS.git).
+
+1. Verificar que MySQL esté activo.
+
+1. Configurar las credenciales de la base de datos en el backend.
+
+1. Iniciar el backend desde [Backend_IGMAS](https://github.com/Johanbadillo/Backend_IGMAS.git).
+
+1. Confirmar que el backend esté disponible en `http://localhost:8080`.
+
+1. Iniciar este frontend con Live Server o un servidor estático.
+
+1. Abrir `index.html` y validar que el Dashboard cargue la información.
+
+## Caso de prueba incluido
+
+La base de datos contiene el caso de una perforación de **120 metros lineales para anclajes de un talud**, con diámetro de **4 pulgadas** y una duración planeada de **6 días**.
+
+La ejecución real corresponde a **120 metros en 7 días**, lo que permite demostrar el control de desviaciones, gastos reales, sobrecostos y rendimiento.
+
+## Estructura del frontend
+
+```
+Front_IGMAS-v8/
+├── index.html
+├── script.js
+├── style.css
+├── jspdf.umd.min.js
+├── jspdf.plugin.autotable.min.js
+├── README.md
+└── assets/
+    ├── igmas-hero.jpg
+    ├── igmas-materials.jpg
+    └── logo-horizontal.svg
+```
+
+## Tecnologías
+
+- HTML5.
+
+- CSS3.
+
+- JavaScript.
+
+- Fetch API.
+
+- jsPDF.
+
+- jsPDF AutoTable.
+
+- Backend REST con Spring Boot.
+
+- MySQL.
+
+## Notas importantes
+
+- El frontend no contiene la base de datos ni el backend; ambos se encuentran en los repositorios enlazados al inicio.
+
+- El backend debe permitir mediante CORS el origen y puerto donde se sirva este frontend.
+
+- Los parámetros de cálculo, los precios del catálogo, los rubros y los tipos de proyecto deben existir en la base de datos.
+
+- Para que el resumen financiero funcione correctamente, la base de datos debe incluir las vistas SQL requeridas por el backend.
+
+- Los archivos PDF se generan directamente desde el navegador.
